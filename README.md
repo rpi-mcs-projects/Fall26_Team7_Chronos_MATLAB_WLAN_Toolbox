@@ -51,7 +51,7 @@ The project was developed and tested in Linux, but MATLAB scripts should also ru
 
 ### Libraries and hardware
 
-- **Required MATLAB toolboxes:** 
+- **Required MATLAB toolboxes:**
   - WLAN Toolbox
   - Base MATLAB installation
 - **Third-party libraries:** none
@@ -68,7 +68,6 @@ The project was developed and tested in Linux, but MATLAB scripts should also ru
    cd /path/to/FinalProject
    matlab
    ```
-
 3. Add source directories to the MATLAB path:
 
    ```matlab
@@ -83,7 +82,6 @@ The project was developed and tested in Linux, but MATLAB scripts should also ru
    addpath(genpath('src'))
    run('src/main.m')
    ```
-
 4. Scripts can also be run headlessly on Linux:
 
    ```bash
@@ -103,14 +101,14 @@ mkdir('results')
 exportgraphics(gcf, 'results/output.png', 'Resolution', 300)
 ```
 
-| Report result | Script | MATLAB command | Existing artifact | Expected runtime | Notes |
-|---|---|---|---|---:|---|
-| **Report Figure 2: candidate TOFs** | `src/experiments/figure2Prototype.m` | `run('src/experiments/figure2Prototype.m')` | `results/figure2Prototype.png` | ~7 s, including startup | Displays candidate TOFs for 2.412, 2.462, 5.180, 5.300, and 5.825 GHz; true TOF is 1.5 ns. Prototype for `recreateFigure2.m`. |
-| Phase-wrapping result | `src/experiments/phaseWrappingDemo.m` | `run('src/experiments/phaseWrappingDemo.m')` | — | ~7 s, including startup | Shows channel phase versus TOF over 0–1 ns. |
-| Estimator-error curve | `src/experiments/estimatorErrorDemo.m` | `run('src/experiments/estimatorErrorDemo.m')` | `results/estimatorErrorDemo.png` | ~8 s, including startup | Shows objective curve, estimated TOF, and true TOF with 1 rad phase-noise standard deviation. |
-| Noise robustness | `src/experiments/noiseRobustnessDemo.m` | `run('src/experiments/noiseRobustnessDemo.m')` | `results/noiseRobusnessDemo.png` | Tens of seconds to several minutes | 50 noise levels × 1000 trials with a 1000-point TOF grid. |
-| TOF-error CDF | `src/experiments/cdfGeneration.m` | `run('src/experiments/cdfGeneration.m')` | `results/CDFPlotNoToolbox.png` | Typically under a few minutes | 100 random TOFs, 0–15 m range, 0.5 rad Gaussian phase noise, and 100,000 grid points. |
-| Basic end-to-end estimate | `src/main.m` | `run('src/main.m')` | — | A few seconds | Uses a noiseless 2 ns TOF and prints the estimate. |
+| Report result                       | Script                                  | MATLAB command                                 | Existing artifact                |                   Expected runtime | Notes                                                                                                                         |
+|-------------------------------------|-----------------------------------------|------------------------------------------------|----------------------------------|-----------------------------------:|-------------------------------------------------------------------------------------------------------------------------------|
+| **Report Figure 2: candidate TOFs** | `src/experiments/figure2Prototype.m`    | `run('src/experiments/figure2Prototype.m')`    | `results/figure2Prototype.png`   |            ~7 s, including startup | Displays candidate TOFs for 2.412, 2.462, 5.180, 5.300, and 5.825 GHz; true TOF is 1.5 ns. Prototype for `recreateFigure2.m`. |
+| Phase-wrapping result               | `src/experiments/phaseWrappingDemo.m`   | `run('src/experiments/phaseWrappingDemo.m')`   | —                                |            ~7 s, including startup | Shows channel phase versus TOF over 0–1 ns.                                                                                   |
+| Estimator-error curve               | `src/experiments/estimatorErrorDemo.m`  | `run('src/experiments/estimatorErrorDemo.m')`  | `results/estimatorErrorDemo.png` |            ~8 s, including startup | Shows objective curve, estimated TOF, and true TOF with 1 rad phase-noise standard deviation.                                 |
+| Noise robustness                    | `src/experiments/noiseRobustnessDemo.m` | `run('src/experiments/noiseRobustnessDemo.m')` | `results/noiseRobusnessDemo.png` | Tens of seconds to several minutes | 50 noise levels × 1000 trials with a 1000-point TOF grid.                                                                     |
+| TOF-error CDF                       | `src/experiments/cdfGeneration.m`       | `run('src/experiments/cdfGeneration.m')`       | `results/CDFPlotNoToolbox.png`   |      Typically under a few minutes | 100 random TOFs, 0–15 m range, 0.5 rad Gaussian phase noise, and 100,000 grid points.                                         |
+| Basic end-to-end estimate           | `src/main.m`                            | `run('src/main.m')`                            | —                                |                      A few seconds | Uses a noiseless 2 ns TOF and prints the estimate.                                                                            |
 
 Only **Figure 2** is explicitly named in the source. Other table entries are supporting plots and should be mapped to report numbering as appropriate.
 
@@ -169,7 +167,7 @@ tauHat = estimateTOF(freqs, phases, maxTOF, points)g
 - Convert TOF seconds to nanoseconds with `tau * 1e9`.
 - Convert TOF to distance with `distance = tau * 3e8`, using $3 \times 10^8$ m/s as an approximation of the speed of light in air.
 - The CDF script uses `maxDistance = 15` m and derives `maxTOF = maxDistance / 3e8`.
-- Phase is represented modulo $2\pi`. Direct phase subtraction is therefore wrapped in `computeEstimatorErrorCurve.m`.
+- Phase is represented modulo $2\\pi`. Direct phase subtraction is therefore wrapped in `computeEstimatorErrorCurve.m`.
 
 ## Validation status
 
